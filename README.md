@@ -29,6 +29,7 @@ Then visit `http://localhost:8000`.
 - D&D-style 12-point starting attributes with safe save migration, plus/minus reassignment controls, and hover tooltips explaining every stat's percentage impact.
 - A large 3600×2400 walkable world with a smooth camera that follows the player instead of constraining the arena to the viewport.
 - Pixel-art rendering for the player, enemies, projectiles, world grid, panels, borders, and status UI.
+- AI-generated pixel-art sprites are stored in `assets/rift-sprites.png` and used by the Canvas renderer for the player and enemy types.
 - Active-run pause is intentionally limited to Resume Run and Quit Run; character reassignment is only available from the main menu.
 - Responsive RPG HUD, animated system notifications, wave banners, pause/restart/game-over flows, settings, and mobile-friendly layout.
 - LocalStorage save/load for progression, equipment, skills, settings, and best wave.

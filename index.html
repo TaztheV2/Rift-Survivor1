@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b18" />
+  <title>Rift Survivor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="main-menu" class="screen active">
+      <div class="brand"><span class="sigil">✦</span><div><p class="eyebrow">SYSTEM ONLINE</p><h1>RIFT <span>SURVIVOR</span></h1></div></div>
+      <p class="tagline">Survive the breach. Ascend beyond your limits.</p>
+      <div class="menu-card panel">
+        <button id="start-btn" class="primary">ENTER THE RIFT <span>→</span></button>
+        <button data-screen="status">CHARACTER STATUS</button>
+        <button data-screen="inventory">INVENTORY & EQUIPMENT</button>
+        <button data-screen="skills">SKILLS</button>
+        <button data-screen="settings">SETTINGS</button>
+        <p id="save-summary" class="muted"></p>
+      </div>
+      <p class="controls-hint">WASD / ARROWS to explore · Auto-attacks nearest foe · ESC pauses · Large persistent world</p>
+    </section>
+
+    <section id="game-screen" class="screen">
+      <canvas id="game-canvas"></canvas>
+      <div class="hud top-hud">
+        <div class="hud-block player-mini"><div class="avatar">✦</div><div><strong id="hud-name">RIFTWALKER</strong><div class="bar hp"><i id="hp-fill"></i></div><small id="hp-text">100 / 100</small></div></div>
+        <div class="hud-block center-readout"><span>WAVE</span><strong id="wave-label">1</strong><small id="wave-state">BREACH OPEN</small></div>
+        <div class="hud-block resource-readout"><span>LEVEL <b id="level-label">1</b></span><div class="bar xp"><i id="xp-fill"></i></div><small id="xp-text">0 / 30 XP</small></div>
+        <div class="hud-actions"><button id="pause-btn" class="icon-btn">Ⅱ</button></div>
+      </div>
+      <div class="hud bottom-hud"><div>☠ <b id="kills-label">0</b> KILLS</div><div>◈ <b id="currency-label">0</b> SHARDS</div><div id="buffs-label">NO ACTIVE BUFFS</div></div>
+      <div id="notification-stack"></div>
+      <div id="wave-banner" class="wave-banner"><span>WAVE</span><strong>1</strong><small>THE RIFT STIRS</small></div>
+    </section>
+
+    <section id="upgrade-overlay" class="overlay"><div class="upgrade-box panel"><p class="eyebrow">SYSTEM MESSAGE · LEVEL UP</p><h2>Choose your ascension</h2><p class="muted">Your next upgrade will shape this run.</p><div id="upgrade-options" class="upgrade-options"></div></div></section>
+    <section id="pause-overlay" class="overlay"><div class="panel compact"><p class="eyebrow">SYSTEM PAUSED</p><h2>Rift activity suspended</h2><p class="muted small">Progression menus are unavailable during an active run.</p><button id="resume-btn" class="primary">RESUME RUN</button><button id="quit-btn">QUIT RUN</button></div></section>
+    <section id="gameover-overlay" class="overlay"><div class="panel compact"><p class="eyebrow danger">SIGNAL LOST</p><h2>Run terminated</h2><p id="gameover-reason" class="muted">The rift consumed your signal.</p><div class="results"><div><b id="final-wave">1</b><small>WAVE</small></div><div><b id="final-kills">0</b><small>KILLS</small></div><div><b id="final-level">1</b><small>LEVEL</small></div></div><button id="restart-btn" class="primary">RE-ENTER THE RIFT</button><button id="gameover-menu">MAIN MENU</button></div></section>
+
+    <section id="status-screen" class="screen sub-screen"><button class="back-btn">← BACK</button><div class="page-heading"><p class="eyebrow">RIFTWALKER PROFILE</p><h2>Character Status</h2></div><div class="status-grid"><div class="panel character-card"><div class="large-avatar">✦</div><h3>RIFTWALKER</h3><p class="rarity">AWAKENED</p><div class="level-orb">LV <b id="status-level">1</b></div><p id="title-label" class="title-glow">Unmarked Survivor</p><div class="stat-line"><span>HP</span><b id="status-hp">196 / 196</b></div><div class="stat-line"><span>MP</span><b id="status-mp">110 / 110</b></div><div class="stat-line"><span>STAT POINTS</span><b id="stat-points">0</b></div></div><div class="panel stats-card"><h3>ATTRIBUTES <span class="muted">· DND SCALE</span></h3><div id="stats-list"></div><p class="muted small">Spend points earned from leveling. Strength improves damage; Agility improves speed; Vitality increases HP; Intelligence improves MP and skill power; Perception improves range; Luck improves drops and crits.</p></div></div></section>
+
+    <section id="inventory-screen" class="screen sub-screen"><button class="back-btn">← BACK</button><div class="page-heading"><p class="eyebrow">ARMORY</p><h2>Inventory & Equipment</h2></div><div class="inventory-layout"><div class="panel equipment"><h3>EQUIPPED</h3><div id="equipment-list"></div></div><div class="panel inventory-panel"><h3>INVENTORY <span id="inventory-count" class="muted"></span></h3><div id="inventory-list"></div></div></div></section>
+    <section id="skills-screen" class="screen sub-screen"><button class="back-btn">← BACK</button><div class="page-heading"><p class="eyebrow">ARCANE PROTOCOLS</p><h2>Skills</h2></div><div id="skills-list" class="skill-grid"></div></section>
+    <section id="settings-screen" class="screen sub-screen"><button class="back-btn">← BACK</button><div class="page-heading"><p class="eyebrow">SYSTEM CONFIGURATION</p><h2>Settings</h2></div><div class="panel settings-panel"><label class="toggle-row">Screen shake <input id="shake-toggle" type="checkbox" checked><span></span></label><label class="toggle-row">Reduced particles <input id="particles-toggle" type="checkbox"><span></span></label><button id="reset-btn" class="danger-btn">RESET ALL SAVE DATA</button><p class="muted small">All progression is stored locally in this browser. GitHub Pages requires no server.</p></div></section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
